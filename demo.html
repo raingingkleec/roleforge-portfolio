@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RoleForge · 三场景演示结果</title>
+<style>:root{--bg:#0a0e1a;--surface:#111827;--border:#1e2d4a;--primary:#f0c040;--text:#e8eaf0;--text-dim:#8b9ab5;--red:#ef4444;--green:#22c55e;--blue:#3b82f6;--accent:#818cf8}*{margin:0;padding:0;box-sizing:border-box}body{background:var(--bg);color:var(--text);font-family:'PingFang SC','Microsoft YaHei',sans-serif;line-height:1.7;max-width:900px;margin:0 auto;padding:0 24px}
+.header{padding:48px 0 32px;text-align:center}
+.back{font-size:13px;color:var(--text-dim);text-decoration:none;display:inline-flex;align-items:center;gap:6px;margin-bottom:24px}
+.back:hover{color:var(--primary)}
+h1{font-size:36px;font-weight:700;margin-bottom:8px;background:linear-gradient(135deg,#f0c040,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{color:var(--text-dim);font-size:14px;margin-bottom:40px}
+.section{padding:48px 0;border-top:1px solid var(--border)}
+h2{font-size:13px;letter-spacing:3px;color:var(--primary);text-transform:uppercase;margin-bottom:12px}
+.scene{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:24px}
+.scene-top{padding:20px 24px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--border)}
+.scene-badge{font-size:11px;padding:3px 10px;border-radius:12px;font-weight:600}
+.ok{background:rgba(34,197,94,.15);color:var(--green)}
+.smart{background:rgba(240,192,64,.15);color:var(--primary)}
+.scene-body{padding:20px 24px}
+.scene-desc{font-size:14px;color:var(--text-dim);margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.col h4{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text-dim);margin-bottom:8px}
+.item{border-radius:8px;padding:10px 12px;font-size:12px;margin-bottom:6px;background:rgba(255,255,255,.03)}
+.block{border-left:3px solid var(--red)}.bias{border-left:3px solid var(--blue)}.llm{border-left:3px solid var(--green)}
+.item strong{display:block;color:var(--text);margin-bottom:2px}.item span{color:var(--text-dim);font-size:11px}
+.glm-result{background:rgba(34,197,94,.05);border:1px solid rgba(34,197,94,.2);border-radius:8px;padding:14px}
+.glm-result h4{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:8px}
+.glm-result p{font-size:12px;color:var(--text-dim);line-height:1.6}
+.glm-result .div{margin-top:4px}
+.insight{margin-top:14px;padding:10px 14px;background:rgba(240,192,64,.07);border:1px solid rgba(240,192,64,.2);border-radius:8px;font-size:12px;color:var(--text-dim)}
+.insight strong{color:var(--primary)}
+.tech-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tech{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:6px;padding:6px 12px;font-size:12px;color:var(--text-dim)}
+.footer{padding:32px 0;text-align:center;font-size:12px;color:var(--text-dim);border-top:1px solid var(--border)}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+</style></head>
+<body>
+<div class="header">
+  <a href="index.html" class="back">&larr; 返回作品集首页</a>
+  <h1>三场景演示结果</h1>
+  <p class="sub">Qwen2.5-7B-Instruct &middot; 硅基流动 API &middot; 孙膑兵法知识库</p>
+</div>
+
+<div class="section">
+<h2>Test Results</h2>
+
+<div class="scene">
+  <div class="scene-top">
+    <span style="font-size:24px">&#x2694;</span>
+    <div><strong>场景 A：围魏救赵</strong><br><span style="font-size:13px;color:var(--text-dim)">五倍敌军 &times; 粮道被断 &times; 峡谷地形</span></div>
+    <span class="scene-badge ok">粮道优先</span>
+  </div>
+  <div class="scene-body">
+    <div class="scene-desc"><strong>场景描述：</strong>我军八千，敌军五倍于我，共计四万众。我军粮道被敌军切断，补给中断。敌军据守峡谷要道，地形险要。我军士气正常，三军未乱。</div>
+    <div class="tech-row">
+      <span class="tech">Qwen2.5-7B-Instruct</span>
+      <span class="tech">硅基流动 API</span>
+      <span class="tech">孙膑兵法知识库</span>
+      <span class="tech">VerdictEngine 裁决</span>
+    </div>
+    <div class="row">
+      <div class="col"><h4>规则引擎裁决</h4>
+        <div class="item block"><strong>【铁律&middot;禁止】</strong><span>三倍敌军禁止正面强攻 &mdash; 敌众我寡时，正面硬刚必败</span></div>
+        <div class="item bias"><strong>【战术倾向】</strong><span>粮道危险警告 &mdash; 优先保护补给线</span></div>
+        <div class="item bias"><strong>【战术倾向】</strong><span>地形险要优先利用 &mdash; 峡谷可设伏</span></div>
+      </div>
+      <div class="col"><h4>LLM CoT 推理（孙膑三步）</h4>
+        <div class="glm-result">
+          <h4>核心判断</h4>
+          <p>保护粮道安全，并利用地形设伏奇兵，以待敌军来犯。</p>
+          <div style="color:var(--text);font-size:12px;font-weight:600;margin-top:4px">行动：禁止三倍敌军正面强攻 / 优先保护粮道 / 地形险要之地设伏奇兵</div>
+        </div>
+      </div>
+    </div>
+    <div class="insight"><strong>&radic; 一致：</strong>规则引擎和 LLM 推理结论完全对齐，均认为粮道优先、地形设伏。</div>
+  </div>
+</div>
+
+<div class="scene">
+  <div class="scene-top">
+    <span style="font-size:24px">&#x2694;</span>
+    <div><strong>场景 B：马陵伏击</strong><br><span style="font-size:13px;color:var(--text-dim)">士气崩溃 &times; 敌军三千 &times; 相持平原</span></div>
+    <span class="scene-badge ok">稳军心</span>
+  </div>
+  <div class="scene-body">
+    <div class="scene-desc"><strong>场景描述：</strong>我军八千，敌军三千。敌军兵少但士气低靡，我军虽众然而士气崩溃，军心已乱。两军相持于平原，敌军暂无主动进攻态势。</div>
+    <div class="tech-row">
+      <span class="tech">Qwen2.5-7B-Instruct</span>
+      <span class="tech">硅基流动 API</span>
+      <span class="tech">孙膑兵法知识库</span>
+      <span class="tech">VerdictEngine 裁决</span>
+    </div>
+    <div class="row">
+      <div class="col"><h4>规则引擎裁决</h4>
+        <div class="item block"><strong>【铁律&middot;禁止】</strong><span>士气低落禁止强攻 &mdash; 军队在接敌前溃散</span></div>
+        <div class="item bias"><strong>【战术倾向】</strong><span>无险可守禁止死守 &mdash; 平原无险，需机动转移</span></div>
+      </div>
+      <div class="col"><h4>LLM CoT 推理（孙膑三步）</h4>
+        <div class="glm-result">
+          <h4>核心判断</h4>
+          <p>排除强攻负面影响，优先机动转移或主动进攻，以保存实力并寻找反击之机。</p>
+          <div style="color:var(--text);font-size:12px;font-weight:600;margin-top:4px">行动：禁止强攻，违者军法处置 / 迅速机动转移，避开主力 / 持续侦察敌情</div>
+        </div>
+      </div>
+    </div>
+    <div class="insight"><strong>&radic; 一致：</strong>规则引擎和 LLM 均识别到士气崩溃为最高约束，均选择禁止进攻 + 建议转移。</div>
+  </div>
+</div>
+
+<div class="scene">
+  <div class="scene-top">
+    <span style="font-size:24px">&#x2694;</span>
+    <div><strong>场景 C：被围困</strong><br><span style="font-size:13px;color:var(--text-dim)">被围 &times; 粮道将断 &times; 士气低落 &times; 敌军人数少</span></div>
+    <span class="scene-badge smart">LLM 更聪明</span>
+  </div>
+  <div class="scene-body">
+    <div class="scene-desc"><strong>场景描述：</strong>我军八千，敌军三千。我军被敌军重重包围，粮道即将断绝。敌军人数虽少但占据主动，我军士气低落，地形险要。</div>
+    <div class="tech-row">
+      <span class="tech">Qwen2.5-7B-Instruct</span>
+      <span class="tech">硅基流动 API</span>
+      <span class="tech">孙膑兵法知识库</span>
+      <span class="tech">矛盾场景</span>
+    </div>
+    <div class="row">
+      <div class="col"><h4>规则引擎裁决</h4>
+        <div class="item block"><strong>【铁律&middot;禁止】</strong><span>士气低落禁止强攻 &mdash; 先稳定军心</span></div>
+        <div class="item bias"><strong>【战术倾向】</strong><span>被围优先夺主动权 &mdash; 「致人而不致于人」</span></div>
+        <div class="item bias"><strong>【战术倾向】</strong><span>地形险要优先利用 &mdash; 峡谷可设伏</span></div>
+      </div>
+      <div class="col"><h4>LLM CoT 推理（孙膑三步）</h4>
+        <div class="glm-result">
+          <h4>核心判断</h4>
+          <p>利用奇计和地形优势，避免强攻，以智取胜，夺回主动权。</p>
+          <div style="color:var(--text);font-size:12px;font-weight:600;margin-top:4px">行动：严禁强攻（遵守铁律） / 利用地形设伏 / 以奇策脱围，夺回主动权</div>
+          <div style="margin-top:8px;padding:8px 10px;background:rgba(34,197,94,.08);border-radius:4px;color:#86efac;font-size:11px">&star; LLM 的突破：读懂&ldquo;禁止强攻&rdquo;&ne;&ldquo;什么都不做&rdquo;，找到了既满足硬约束、又夺回主动权的折中方案</div>
+        </div>
+      </div>
+    </div>
+    <div class="insight"><strong>&star; 关键差异：</strong>规则引擎 BLOCK 直接压制所有进攻选项；LLM 则识别出&ldquo;禁止强攻&rdquo;背后的真实含义&mdash;不是禁止一切行动，而是禁止蛮力。这是规则系统做不到的灰色地带判断，也是 AI 原生 NPC 的核心价值所在。</div>
+  </div>
+</div>
+
+</div>
+<div class="footer">RoleForge &middot; 演示结果 &middot; Qwen2.5-7B-Instruct &middot; 硅基流动 &middot; 2026</div>
+</body></html>
